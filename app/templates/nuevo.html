@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+<h2>Nuevo registro</h2>
+{% if error %}<pre>{{ error }}</pre>{% endif %}
+<form method="post">
+  <label>Nombre <input name="nombre"></label>
+  <label>Correo <input name="email"></label>
+  <label>Teléfono <input name="telefono"></label>
+  <label>Notas <textarea name="notas" rows="3"></textarea></label>
+  <button>Guardar</button>
+</form>
+</div>
+{% endblock %}

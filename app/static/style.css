@@ -1,0 +1,250 @@
+:root {
+  --bg: #eef1f8;
+  --panel: #ffffff;
+  --border: #e2e5ec;
+  --text: #22262e;
+  --muted: #6b7280;
+  --primary: #3457d5;
+  --primary-dark: #2a46ae;
+  --danger: #d64545;
+  --msg-bg: #eaf0ff;
+  --header: #1f2a52;
+  --header-text: #e9ecfa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.topbar {
+  background: var(--header);
+  color: var(--header-text);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.topbar .brand {
+  font-size: 1.15rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.topbar .brand .dot {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: #6ee7b7;
+  display: inline-block;
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  color: var(--header-text);
+  text-decoration: none;
+  font-size: .92rem;
+  opacity: .9;
+}
+
+nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 1rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 2px 10px rgba(20, 24, 40, .04);
+  padding: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.card.narrow {
+  max-width: 360px;
+  margin: 3rem auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20, 24, 40, .04);
+}
+
+th, td {
+  padding: .65rem .8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #f7f8fc;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: #fafbff;
+}
+
+label {
+  display: block;
+  font-size: .9rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: .55rem .7rem;
+  margin-top: .35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--panel);
+  transition: border-color .15s ease;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+button {
+  padding: .6rem 1.2rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+form.inline {
+  display: inline-block;
+}
+
+form.inline button {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: .3rem .65rem;
+  font-size: .82rem;
+}
+
+form.inline button:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.actions a {
+  margin-right: .7rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 500;
+}
+
+.actions a:hover {
+  text-decoration: underline;
+}
+
+.msg {
+  background: var(--msg-bg);
+  border: 1px solid #c7d6ff;
+  color: #243b8f;
+  padding: .65rem .95rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-size: .95rem;
+}
+
+pre {
+  background: #fff4f4;
+  border: 1px solid #f3c6c6;
+  color: #8a2222;
+  padding: .75rem;
+  border-radius: 8px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: .88rem;
+  margin: 0 0 1rem;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 1rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.toolbar form {
+  flex: 1;
+  min-width: 220px;
+}
+
+.toolbar label {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  background: #ecf1ff;
+  color: var(--primary-dark);
+  border-radius: 999px;
+  padding: .15rem .6rem;
+  font-size: .78rem;
+  font-weight: 600;
+}

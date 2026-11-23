@@ -1,0 +1,50 @@
+# Laboratorio de SQL injection (uso exclusivamente educativo, solo local).
+# Todo queda ligado a 127.0.0.1: nada es accesible desde otras máquinas.
+
+services:
+  # Objetivo principal: aplicación de registro de clientes
+  app:
+    build: ./app
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: root123
+      DB_NAME: registros
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+
+  # Base de datos: solo en red interna, sin puertos hacia tu máquina
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: registros
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - backend
+
+  # Objetivo opcional para comparar: se levanta con
+  #   docker compose --profile dvwa up
+  dvwa:
+    profiles: ["dvwa"]
+    image: vulnerables/web-dvwa
+    # platform: linux/amd64   # descomenta en Mac con chip Apple Silicon
+    ports:
+      - "127.0.0.1:8080:80"
+
+networks:
+  frontend: {}
+  backend:
+    internal: true   # sin salida a internet
