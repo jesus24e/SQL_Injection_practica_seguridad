@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+<h2>Nuevo registro</h2>
+{% if error %}<div class="msg" role="alert">{{ error }}</div>{% endif %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nombre <input name="nombre" maxlength="100" required></label>
+  <label>Correo <input name="email" type="email" maxlength="100"></label>
+  <label>Teléfono <input name="telefono" maxlength="20"></label>
+  <label>Notas <textarea name="notas" rows="3" maxlength="255"></textarea></label>
+  <button type="submit">Guardar</button>
+</form>
+</div>
+{% endblock %}

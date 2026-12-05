@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+<h2>Iniciar sesión</h2>
+{% if error %}<div class="msg" role="alert">{{ error }}</div>{% endif %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Usuario <input name="username" maxlength="50" autocomplete="username" autofocus required></label>
+  <label>Contraseña <input name="password" type="password" maxlength="256" autocomplete="current-password" required></label>
+  <button type="submit">Entrar</button>
+</form>
+</div>
+{% endblock %}

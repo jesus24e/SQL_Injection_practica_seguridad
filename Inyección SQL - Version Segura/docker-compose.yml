@@ -1,0 +1,84 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: ${APP_DB_USER:?Configura APP_DB_USER en .env}
+      DB_PASS: ${APP_DB_PASSWORD:?Configura APP_DB_PASSWORD en .env}
+      DB_NAME: registros
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Configura FLASK_SECRET_KEY en .env}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configura MYSQL_ROOT_PASSWORD en .env}
+      MYSQL_DATABASE: registros
+      APP_DB_USER: ${APP_DB_USER:?Configura APP_DB_USER en .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Configura APP_DB_PASSWORD en .env}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks:
+      - backend
+    restart: unless-stopped
+
+  # Servicio de una sola ejecución para convertir el esquema anterior (password
+  # en texto plano y usuario root en la app) al nuevo esquema. No se inicia normal.
+  migrate:
+    profiles: ["migration"]
+    build: ./app
+    command: ["python", "migrate_passwords.py"]
+    environment:
+      MIGRATION_DB_HOST: db
+      MIGRATION_DB_USER: root
+      MIGRATION_DB_PASS: ${MYSQL_ROOT_PASSWORD:?Configura MYSQL_ROOT_PASSWORD en .env}
+      DB_NAME: registros
+      APP_DB_USER: ${APP_DB_USER:?Configura APP_DB_USER en .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Configura APP_DB_PASSWORD en .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  db_data:
+
+networks:
+  frontend: {}
+  backend:
+    internal: true

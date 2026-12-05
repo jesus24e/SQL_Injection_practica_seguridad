@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<div class="toolbar">
+  <h2 style="margin:0">Registros <span class="badge">{{ filas|length }}</span></h2>
+  <form method="get">
+    <label>Buscar por nombre o correo <input name="q" value="{{ q }}" maxlength="100"></label>
+  </form>
+</div>
+</div>
+{% if error %}<div class="msg" role="alert">{{ error }}</div>{% endif %}
+{% if filas %}
+<table>
+  <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Acciones</th></tr>
+  {% for f in filas %}
+  <tr>
+    <td>{{ f[0] }}</td><td>{{ f[1] }}</td><td>{{ f[2] }}</td><td>{{ f[3] }}</td>
+    <td class="actions">
+      <a href="{{ url_for('detalle', id=f[0]) }}">Ver</a>
+      <a href="{{ url_for('editar', id=f[0]) }}">Editar</a>
+      <form class="inline" method="post" action="{{ url_for('eliminar') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="id" value="{{ f[0] }}">
+        <button type="submit">Eliminar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="card empty">No se encontraron registros.</div>
+{% endif %}
+{% if session.get('role') == 'admin' %}
+<form method="post" action="{{ url_for('reset') }}" style="margin-top:1.25rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" style="background:transparent;color:var(--muted);border:1px solid var(--border)">Restablecer datos de ejemplo</button>
+</form>
+{% endif %}
+{% endblock %}
